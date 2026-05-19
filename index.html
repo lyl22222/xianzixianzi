@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>端午安康</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #15372f;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(246, 217, 117, 0.34), transparent 26%),
+        linear-gradient(135deg, #eef9f1 0%, #d8f1e7 48%, #fff7db 100%);
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.95fr) minmax(300px, 1.05fr);
+      align-items: center;
+      gap: 36px;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid rgba(30, 121, 97, 0.22);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.68);
+      color: #1a6a56;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 24px 0 16px;
+      font-size: clamp(46px, 8vw, 86px);
+      line-height: 0.96;
+      letter-spacing: 0;
+      color: #0f5a48;
+    }
+
+    .subtitle {
+      max-width: 510px;
+      margin: 0;
+      color: #42655d;
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(28, 91, 75, 0.14);
+    }
+
+    .primary {
+      color: #fff;
+      background: #1c7a5f;
+    }
+
+    .secondary {
+      color: #1c6d57;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(28, 109, 87, 0.18);
+    }
+
+    .scene {
+      position: relative;
+      min-height: 520px;
+      display: grid;
+      place-items: center;
+    }
+
+    .river {
+      position: absolute;
+      inset: auto -8vw 30px -8vw;
+      height: 150px;
+      background: linear-gradient(90deg, rgba(73, 161, 184, 0.34), rgba(95, 196, 165, 0.26));
+      border-radius: 50% 50% 0 0;
+      filter: blur(0.2px);
+    }
+
+    .boat {
+      position: absolute;
+      bottom: 95px;
+      width: 360px;
+      height: 116px;
+      animation: floatBoat 3.2s ease-in-out infinite;
+    }
+
+    .boat::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 70px;
+      background: #b35b26;
+      clip-path: polygon(0 30%, 10% 100%, 88% 100%, 100% 30%, 73% 52%, 26% 52%);
+      box-shadow: inset 0 -12px 0 rgba(80, 36, 16, 0.18);
+    }
+
+    .boat::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      bottom: 36px;
+      width: 78px;
+      height: 36px;
+      background: #d24d2e;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    .drum {
+      position: absolute;
+      left: 58px;
+      bottom: 58px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #d94535;
+      border: 8px solid #f6d875;
+      box-shadow: 0 9px 0 rgba(56, 31, 16, 0.18);
+    }
+
+    .paddle {
+      position: absolute;
+      bottom: 38px;
+      width: 140px;
+      height: 8px;
+      border-radius: 999px;
+      background: #7a4928;
+      transform-origin: 12px center;
+    }
+
+    .paddle.one {
+      left: 130px;
+      transform: rotate(26deg);
+    }
+
+    .paddle.two {
+      left: 195px;
+      transform: rotate(-22deg);
+    }
+
+    .zongzi {
+      position: absolute;
+      top: 46px;
+      right: 84px;
+      width: 170px;
+      height: 150px;
+      transform: rotate(-8deg);
+      animation: swing 3.8s ease-in-out infinite;
+    }
+
+    .leaf {
+      position: absolute;
+      inset: 18px 18px 0;
+      background: linear-gradient(135deg, #2f9b70, #145d48);
+      clip-path: polygon(50% 0, 100% 85%, 0 85%);
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(25, 91, 74, 0.2);
+    }
+
+    .leaf::before,
+    .leaf::after {
+      content: "";
+      position: absolute;
+      inset: 18px 48px;
+      width: 5px;
+      background: rgba(236, 255, 217, 0.4);
+      transform: rotate(25deg);
+    }
+
+    .leaf::after {
+      transform: rotate(-25deg);
+    }
+
+    .rope {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 80px;
+      height: 5px;
+      border-radius: 999px;
+      background: #f0d489;
+      transform: rotate(9deg);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 36px;
+    }
+
+    .card {
+      min-height: 118px;
+      padding: 18px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(27, 109, 86, 0.12);
+      box-shadow: 0 18px 40px rgba(46, 91, 76, 0.08);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #185d4c;
+      font-size: 18px;
+    }
+
+    .card span {
+      color: #5b716c;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @keyframes floatBoat {
+      0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+      }
+      50% {
+        transform: translateY(-12px) rotate(1deg);
+      }
+    }
+
+    @keyframes swing {
+      0%, 100% {
+        transform: rotate(-8deg) translateY(0);
+      }
+      50% {
+        transform: rotate(5deg) translateY(8px);
+      }
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        grid-template-columns: 1fr;
+        padding: 34px 0;
+      }
+
+      .scene {
+        min-height: 390px;
+        order: -1;
+      }
+
+      .boat {
+        width: 292px;
+      }
+
+      .zongzi {
+        right: 26px;
+        top: 18px;
+        transform: scale(0.85);
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="badge">五月初五 · 端午佳节</div>
+      <h1>端午安康</h1>
+      <p class="subtitle">
+        粽叶清香，鼓点渐近。愿这个端午，把平安、团圆和一点点热闹，都稳稳送到你身边。
+      </p>
+      <div class="actions">
+        <button class="primary" onclick="showBlessing()">收下祝福</button>
+        <button class="secondary" onclick="toggleCards()">看看习俗</button>
+      </div>
+      <div class="cards" id="cards">
+        <div class="card">
+          <strong>吃粽子</strong>
+          <span>糯米裹进粽叶，包住的是家里的香气和节日的惦念。</span>
+        </div>
+        <div class="card">
+          <strong>赛龙舟</strong>
+          <span>水面鼓声一响，齐心协力就是端午最鲜明的精神。</span>
+        </div>
+        <div class="card">
+          <strong>佩香囊</strong>
+          <span>一枚小小香囊，寄托避秽纳福、平安顺遂的愿望。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene" aria-label="端午节插画">
+      <div class="river"></div>
+      <div class="zongzi">
+        <div class="leaf"></div>
+        <div class="rope"></div>
+      </div>
+      <div class="boat">
+        <div class="drum"></div>
+        <div class="paddle one"></div>
+        <div class="paddle two"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showBlessing() {
+      alert("端午安康，万事顺意！");
+    }
+
+    function toggleCards() {
+      const cards = document.getElementById("cards");
+      cards.style.display = cards.style.display === "none" ? "grid" : "none";
+    }
+  </script>
+</body>
+</html>
